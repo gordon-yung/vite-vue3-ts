@@ -1,0 +1,23 @@
+{
+  "compilerOptions": {
+    "target": "ES2020", // 编译后的 JavaScript 版本;Vite 推荐锁定到具体版本如 ES2020，以便精确处理兼容性
+    "useDefineForClassFields": true,
+    "module": "esnext", // 使用的模块系统
+    "moduleResolution": "Bundler", // 模块解析策略;Vite 是现代打包工具，应该用 Bundler 策略，而不是 Node.js 的 node 策略
+    "strict": true, // 启用所有严格类型检查选项
+    "resolveJsonModule": true, // 支持导入 JSON 模块
+    "esModuleInterop": true, // 启用 ES 模块互操作性
+    "lib": ["ES2020", "DOM", "DOM.Iterable"], // 使用的库
+    "isolatedModules": true, // 启用孤立模块，适用于使用 Babel 或 Vite 进行编译的项目
+    "skipLibCheck": true, // 跳过库文件的类型检查以加快编译速度
+    "noEmit": true, // TS 只做类型检查不生成JS
+    "allowImportingTsExtensions": true, // 允许导入带有 .ts 扩展名的模块
+
+    "paths": {
+      "@/*": ["./src/*"] // 设置路径别名，@ 代表 src 目录，方便导入模块
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.d.ts", "src/**/*.tsx", "src/**/*.vue"], // 包含的文件夹和文件类型
+  "exclude": ["node_modules"], // 排除的文件夹
+  "references": [{ "path": "./tsconfig.node.json" }] // 引用其他 tsconfig 文件
+}
